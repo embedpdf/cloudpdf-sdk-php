@@ -15,6 +15,7 @@ enum ChangeItemSkippedOp: string
     case FormsReset = "forms.reset";
     case FormsCreate = "forms.create";
     case FormsCopy = "forms.copy";
+    case FormsRepeat = "forms.repeat";
     case FormsUpdate = "forms.update";
     case FormsDelete = "forms.delete";
     case FormsAddWidget = "forms.addWidget";
@@ -24,6 +25,7 @@ enum ChangeItemSkippedOp: string
     case FormsReorderWidgets = "forms.reorderWidgets";
     case FormsUpdateWidget = "forms.updateWidget";
     case FormsSetSignatureAppearance = "forms.setSignatureAppearance";
+    case FormsSetButtonImage = "forms.setButtonImage";
     case MetadataUpdate = "metadata.update";
     case MetadataUpdateCustom = "metadata.updateCustom";
     case OutlineCreate = "outline.create";

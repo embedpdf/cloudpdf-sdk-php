@@ -111,6 +111,12 @@ class WidgetPlacement extends JsonSerializableType
     public ?string $checkStyle;
 
     /**
+     * @var ?value-of<WidgetPlacementLayout> $layout
+     */
+    #[JsonProperty('layout')]
+    public ?string $layout;
+
+    /**
      * @param array{
      *   page: PageRef,
      *   rect?: ?WidgetPlacementRect,
@@ -129,6 +135,7 @@ class WidgetPlacement extends JsonSerializableType
      *   textAlign?: ?value-of<WidgetPlacementTextAlign>,
      *   caption?: ?string,
      *   checkStyle?: ?value-of<WidgetPlacementCheckStyle>,
+     *   layout?: ?value-of<WidgetPlacementLayout>,
      * } $values
      */
     public function __construct(
@@ -151,6 +158,7 @@ class WidgetPlacement extends JsonSerializableType
         $this->textAlign = $values['textAlign'] ?? null;
         $this->caption = $values['caption'] ?? null;
         $this->checkStyle = $values['checkStyle'] ?? null;
+        $this->layout = $values['layout'] ?? null;
     }
 
     /**

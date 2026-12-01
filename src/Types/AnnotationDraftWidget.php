@@ -273,6 +273,12 @@ class AnnotationDraftWidget extends JsonSerializableType
     public ?string $checkStyle;
 
     /**
+     * @var ?value-of<AnnotationDraftWidgetLayout> $layout
+     */
+    #[JsonProperty('layout')]
+    public ?string $layout;
+
+    /**
      * @var mixed $field
      */
     #[JsonProperty('field')]
@@ -336,6 +342,7 @@ class AnnotationDraftWidget extends JsonSerializableType
      *   textAlign?: ?value-of<AnnotationDraftWidgetTextAlign>,
      *   caption?: ?string,
      *   checkStyle?: ?value-of<AnnotationDraftWidgetCheckStyle>,
+     *   layout?: ?value-of<AnnotationDraftWidgetLayout>,
      *   field?: mixed,
      *   fieldKind?: mixed,
      *   hasMark?: mixed,
@@ -388,6 +395,7 @@ class AnnotationDraftWidget extends JsonSerializableType
         $this->textAlign = $values['textAlign'] ?? null;
         $this->caption = $values['caption'] ?? null;
         $this->checkStyle = $values['checkStyle'] ?? null;
+        $this->layout = $values['layout'] ?? null;
         $this->field = $values['field'] ?? null;
         $this->fieldKind = $values['fieldKind'] ?? null;
         $this->hasMark = $values['hasMark'] ?? null;

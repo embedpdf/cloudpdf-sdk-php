@@ -83,10 +83,28 @@ class FormFieldText extends JsonSerializableType
     public ?string $groupId;
 
     /**
+     * @var FieldAssignment $assignment
+     */
+    #[JsonProperty('assignment')]
+    public FieldAssignment $assignment;
+
+    /**
+     * @var ?FieldSignatureLock $lockedBy
+     */
+    #[JsonProperty('lockedBy')]
+    public ?FieldSignatureLock $lockedBy;
+
+    /**
      * @var ?string $purpose
      */
     #[JsonProperty('purpose')]
     public ?string $purpose;
+
+    /**
+     * @var ?string $placeholder
+     */
+    #[JsonProperty('placeholder')]
+    public ?string $placeholder;
 
     /**
      * @var ?string $createdBy
@@ -182,6 +200,7 @@ class FormFieldText extends JsonSerializableType
      *   noExport: bool,
      *   valueEntry: FormValueEntry,
      *   defaultValueEntry: FormValueEntry,
+     *   assignment: FieldAssignment,
      *   widgets: array<FormWidget>,
      *   value: string,
      *   defaultValue: string,
@@ -192,7 +211,9 @@ class FormFieldText extends JsonSerializableType
      *   mappingName?: ?string,
      *   actions?: ?PdfFieldActions,
      *   groupId?: ?string,
+     *   lockedBy?: ?FieldSignatureLock,
      *   purpose?: ?string,
+     *   placeholder?: ?string,
      *   createdBy?: ?string,
      *   createdAt?: ?DateTime,
      *   filledBy?: ?string,
@@ -218,7 +239,10 @@ class FormFieldText extends JsonSerializableType
         $this->defaultValueEntry = $values['defaultValueEntry'];
         $this->actions = $values['actions'] ?? null;
         $this->groupId = $values['groupId'] ?? null;
+        $this->assignment = $values['assignment'];
+        $this->lockedBy = $values['lockedBy'] ?? null;
         $this->purpose = $values['purpose'] ?? null;
+        $this->placeholder = $values['placeholder'] ?? null;
         $this->createdBy = $values['createdBy'] ?? null;
         $this->createdAt = $values['createdAt'] ?? null;
         $this->filledBy = $values['filledBy'] ?? null;

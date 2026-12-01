@@ -281,6 +281,12 @@ class WidgetAnnotation extends JsonSerializableType
     public ?string $checkStyle;
 
     /**
+     * @var ?value-of<WidgetAnnotationLayout> $layout
+     */
+    #[JsonProperty('layout')]
+    public ?string $layout;
+
+    /**
      * @var ?FormFieldRef $field
      */
     #[JsonProperty('field')]
@@ -347,6 +353,7 @@ class WidgetAnnotation extends JsonSerializableType
      *   fontColor?: ?string,
      *   caption?: ?string,
      *   checkStyle?: ?value-of<WidgetAnnotationCheckStyle>,
+     *   layout?: ?value-of<WidgetAnnotationLayout>,
      *   field?: ?FormFieldRef,
      * } $values
      */
@@ -398,6 +405,7 @@ class WidgetAnnotation extends JsonSerializableType
         $this->textAlign = $values['textAlign'];
         $this->caption = $values['caption'] ?? null;
         $this->checkStyle = $values['checkStyle'] ?? null;
+        $this->layout = $values['layout'] ?? null;
         $this->field = $values['field'] ?? null;
         $this->fieldKind = $values['fieldKind'];
         $this->hasMark = $values['hasMark'];

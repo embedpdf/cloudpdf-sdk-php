@@ -83,10 +83,28 @@ class FormFieldRadio extends JsonSerializableType
     public ?string $groupId;
 
     /**
+     * @var FieldAssignment $assignment
+     */
+    #[JsonProperty('assignment')]
+    public FieldAssignment $assignment;
+
+    /**
+     * @var ?FieldSignatureLock $lockedBy
+     */
+    #[JsonProperty('lockedBy')]
+    public ?FieldSignatureLock $lockedBy;
+
+    /**
      * @var ?string $purpose
      */
     #[JsonProperty('purpose')]
     public ?string $purpose;
+
+    /**
+     * @var ?string $placeholder
+     */
+    #[JsonProperty('placeholder')]
+    public ?string $placeholder;
 
     /**
      * @var ?string $createdBy
@@ -149,6 +167,12 @@ class FormFieldRadio extends JsonSerializableType
     public bool $noToggleToOff;
 
     /**
+     * @var bool $hasValuesList Whether the field names its widgets' values in a list (`/Opt`), as Acrobat does for values that repeat or aren't plain names: each widget's `exportValue` is then the list's entry at its place, and its `onState` only a key.
+     */
+    #[JsonProperty('hasValuesList')]
+    public bool $hasValuesList;
+
+    /**
      * @param array{
      *   ref: FormFieldRef,
      *   name: string,
@@ -158,15 +182,19 @@ class FormFieldRadio extends JsonSerializableType
      *   noExport: bool,
      *   valueEntry: FormValueEntry,
      *   defaultValueEntry: FormValueEntry,
+     *   assignment: FieldAssignment,
      *   widgets: array<FormFieldRadioWidgetsItem>,
      *   value: string,
      *   radiosInUnison: bool,
      *   noToggleToOff: bool,
+     *   hasValuesList: bool,
      *   alternateName?: ?string,
      *   mappingName?: ?string,
      *   actions?: ?PdfFieldActions,
      *   groupId?: ?string,
+     *   lockedBy?: ?FieldSignatureLock,
      *   purpose?: ?string,
+     *   placeholder?: ?string,
      *   createdBy?: ?string,
      *   createdAt?: ?DateTime,
      *   filledBy?: ?string,
@@ -190,7 +218,10 @@ class FormFieldRadio extends JsonSerializableType
         $this->defaultValueEntry = $values['defaultValueEntry'];
         $this->actions = $values['actions'] ?? null;
         $this->groupId = $values['groupId'] ?? null;
+        $this->assignment = $values['assignment'];
+        $this->lockedBy = $values['lockedBy'] ?? null;
         $this->purpose = $values['purpose'] ?? null;
+        $this->placeholder = $values['placeholder'] ?? null;
         $this->createdBy = $values['createdBy'] ?? null;
         $this->createdAt = $values['createdAt'] ?? null;
         $this->filledBy = $values['filledBy'] ?? null;
@@ -201,6 +232,7 @@ class FormFieldRadio extends JsonSerializableType
         $this->value = $values['value'];
         $this->radiosInUnison = $values['radiosInUnison'];
         $this->noToggleToOff = $values['noToggleToOff'];
+        $this->hasValuesList = $values['hasValuesList'];
     }
 
     /**
