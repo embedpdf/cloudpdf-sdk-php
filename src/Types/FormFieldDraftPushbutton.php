@@ -51,10 +51,22 @@ class FormFieldDraftPushbutton extends JsonSerializableType
     public ?string $groupId;
 
     /**
+     * @var ?FieldAssignment $assignment
+     */
+    #[JsonProperty('assignment')]
+    public ?FieldAssignment $assignment;
+
+    /**
      * @var ?string $purpose
      */
     #[JsonProperty('purpose')]
     public ?string $purpose;
+
+    /**
+     * @var ?string $placeholder
+     */
+    #[JsonProperty('placeholder')]
+    public ?string $placeholder;
 
     /**
      * @var ?FieldActionsPatch $actions
@@ -69,6 +81,12 @@ class FormFieldDraftPushbutton extends JsonSerializableType
     public ?array $widgets;
 
     /**
+     * @var ?bool $takesImage Make the push button an image field: the engine writes Acrobat's import-icon script as each widget's activation action. It needs a widget, and can't go beside a widget's `actions.activate` or `actions.mouseUp`.
+     */
+    #[JsonProperty('takesImage')]
+    public ?bool $takesImage;
+
+    /**
      * @param array{
      *   name: string,
      *   readOnly?: ?bool,
@@ -77,9 +95,12 @@ class FormFieldDraftPushbutton extends JsonSerializableType
      *   alternateName?: ?string,
      *   mappingName?: ?string,
      *   groupId?: ?string,
+     *   assignment?: ?FieldAssignment,
      *   purpose?: ?string,
+     *   placeholder?: ?string,
      *   actions?: ?FieldActionsPatch,
      *   widgets?: ?array<WidgetPlacement>,
+     *   takesImage?: ?bool,
      * } $values
      */
     public function __construct(
@@ -92,9 +113,12 @@ class FormFieldDraftPushbutton extends JsonSerializableType
         $this->alternateName = $values['alternateName'] ?? null;
         $this->mappingName = $values['mappingName'] ?? null;
         $this->groupId = $values['groupId'] ?? null;
+        $this->assignment = $values['assignment'] ?? null;
         $this->purpose = $values['purpose'] ?? null;
+        $this->placeholder = $values['placeholder'] ?? null;
         $this->actions = $values['actions'] ?? null;
         $this->widgets = $values['widgets'] ?? null;
+        $this->takesImage = $values['takesImage'] ?? null;
     }
 
     /**

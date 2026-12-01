@@ -52,10 +52,22 @@ class FormFieldPatch extends JsonSerializableType
     public ?string $groupId;
 
     /**
+     * @var ?FieldAssignment $assignment
+     */
+    #[JsonProperty('assignment')]
+    public ?FieldAssignment $assignment;
+
+    /**
      * @var ?string $purpose
      */
     #[JsonProperty('purpose')]
     public ?string $purpose;
+
+    /**
+     * @var ?string $placeholder
+     */
+    #[JsonProperty('placeholder')]
+    public ?string $placeholder;
 
     /**
      * @var ?FieldActionsPatch $actions
@@ -139,6 +151,12 @@ class FormFieldPatch extends JsonSerializableType
     public ?FormFieldFormatWritable $format;
 
     /**
+     * @var ?bool $takesImage A push button's: `true` makes it an image field, writing Acrobat's import-icon script as the activation action of each widget whose press does nothing, and is refused while a widget's press runs another action. `false` takes the script off each widget whose press is exactly it.
+     */
+    #[JsonProperty('takesImage')]
+    public ?bool $takesImage;
+
+    /**
      * @param array{
      *   name?: ?string,
      *   readOnly?: ?bool,
@@ -147,7 +165,9 @@ class FormFieldPatch extends JsonSerializableType
      *   alternateName?: ?string,
      *   mappingName?: ?string,
      *   groupId?: ?string,
+     *   assignment?: ?FieldAssignment,
      *   purpose?: ?string,
+     *   placeholder?: ?string,
      *   actions?: ?FieldActionsPatch,
      *   kind?: ?value-of<FormFieldPatchKind>,
      *   defaultValue?: (
@@ -164,6 +184,7 @@ class FormFieldPatch extends JsonSerializableType
      *   multiSelect?: ?bool,
      *   options?: ?array<FormFieldPatchOptionsItem>,
      *   format?: ?FormFieldFormatWritable,
+     *   takesImage?: ?bool,
      * } $values
      */
     public function __construct(
@@ -176,7 +197,9 @@ class FormFieldPatch extends JsonSerializableType
         $this->alternateName = $values['alternateName'] ?? null;
         $this->mappingName = $values['mappingName'] ?? null;
         $this->groupId = $values['groupId'] ?? null;
+        $this->assignment = $values['assignment'] ?? null;
         $this->purpose = $values['purpose'] ?? null;
+        $this->placeholder = $values['placeholder'] ?? null;
         $this->actions = $values['actions'] ?? null;
         $this->kind = $values['kind'] ?? null;
         $this->defaultValue = $values['defaultValue'] ?? null;
@@ -190,6 +213,7 @@ class FormFieldPatch extends JsonSerializableType
         $this->multiSelect = $values['multiSelect'] ?? null;
         $this->options = $values['options'] ?? null;
         $this->format = $values['format'] ?? null;
+        $this->takesImage = $values['takesImage'] ?? null;
     }
 
     /**

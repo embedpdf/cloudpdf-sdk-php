@@ -22,10 +22,12 @@ class ChangeItem extends JsonSerializableType
      *   |'forms.reset'
      *   |'forms.create'
      *   |'forms.copy'
+     *   |'forms.repeat'
      *   |'forms.update'
      *   |'forms.delete'
      *   |'forms.restore'
      *   |'forms.setSignatureAppearance'
+     *   |'forms.setButtonImage'
      *   |'forms.addWidget'
      *   |'forms.removeWidget'
      *   |'forms.deleteWidget'
@@ -71,10 +73,12 @@ class ChangeItem extends JsonSerializableType
      *   |ChangeItemFormsReset
      *   |ChangeItemFormsCreate
      *   |ChangeItemFormsCopy
+     *   |ChangeItemFormsRepeat
      *   |ChangeItemFormsUpdate
      *   |ChangeItemFormsDelete
      *   |ChangeItemFormsRestore
      *   |ChangeItemFormsSetSignatureAppearance
+     *   |ChangeItemFormsSetButtonImage
      *   |ChangeItemFormsAddWidget
      *   |ChangeItemFormsRemoveWidget
      *   |ChangeItemFormsDeleteWidget
@@ -121,10 +125,12 @@ class ChangeItem extends JsonSerializableType
      *   |'forms.reset'
      *   |'forms.create'
      *   |'forms.copy'
+     *   |'forms.repeat'
      *   |'forms.update'
      *   |'forms.delete'
      *   |'forms.restore'
      *   |'forms.setSignatureAppearance'
+     *   |'forms.setButtonImage'
      *   |'forms.addWidget'
      *   |'forms.removeWidget'
      *   |'forms.deleteWidget'
@@ -166,10 +172,12 @@ class ChangeItem extends JsonSerializableType
      *   |ChangeItemFormsReset
      *   |ChangeItemFormsCreate
      *   |ChangeItemFormsCopy
+     *   |ChangeItemFormsRepeat
      *   |ChangeItemFormsUpdate
      *   |ChangeItemFormsDelete
      *   |ChangeItemFormsRestore
      *   |ChangeItemFormsSetSignatureAppearance
+     *   |ChangeItemFormsSetButtonImage
      *   |ChangeItemFormsAddWidget
      *   |ChangeItemFormsRemoveWidget
      *   |ChangeItemFormsDeleteWidget
@@ -363,6 +371,18 @@ class ChangeItem extends JsonSerializableType
     }
 
     /**
+     * @param ChangeItemFormsRepeat $formsRepeat
+     * @return ChangeItem
+     */
+    public static function formsRepeat(ChangeItemFormsRepeat $formsRepeat): ChangeItem
+    {
+        return new ChangeItem([
+            'type' => 'forms.repeat',
+            'value' => $formsRepeat,
+        ]);
+    }
+
+    /**
      * @param ChangeItemFormsUpdate $formsUpdate
      * @return ChangeItem
      */
@@ -407,6 +427,18 @@ class ChangeItem extends JsonSerializableType
         return new ChangeItem([
             'type' => 'forms.setSignatureAppearance',
             'value' => $formsSetSignatureAppearance,
+        ]);
+    }
+
+    /**
+     * @param ChangeItemFormsSetButtonImage $formsSetButtonImage
+     * @return ChangeItem
+     */
+    public static function formsSetButtonImage(ChangeItemFormsSetButtonImage $formsSetButtonImage): ChangeItem
+    {
+        return new ChangeItem([
+            'type' => 'forms.setButtonImage',
+            'value' => $formsSetButtonImage,
         ]);
     }
 
@@ -999,6 +1031,28 @@ class ChangeItem extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isFormsRepeat(): bool
+    {
+        return $this->value instanceof ChangeItemFormsRepeat && $this->type === 'forms.repeat';
+    }
+
+    /**
+     * @return ChangeItemFormsRepeat
+     */
+    public function asFormsRepeat(): ChangeItemFormsRepeat
+    {
+        if (!($this->value instanceof ChangeItemFormsRepeat && $this->type === 'forms.repeat')) {
+            throw new Exception(
+                "Expected forms.repeat; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isFormsUpdate(): bool
     {
         return $this->value instanceof ChangeItemFormsUpdate && $this->type === 'forms.update';
@@ -1078,6 +1132,28 @@ class ChangeItem extends JsonSerializableType
         if (!($this->value instanceof ChangeItemFormsSetSignatureAppearance && $this->type === 'forms.setSignatureAppearance')) {
             throw new Exception(
                 "Expected forms.setSignatureAppearance; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isFormsSetButtonImage(): bool
+    {
+        return $this->value instanceof ChangeItemFormsSetButtonImage && $this->type === 'forms.setButtonImage';
+    }
+
+    /**
+     * @return ChangeItemFormsSetButtonImage
+     */
+    public function asFormsSetButtonImage(): ChangeItemFormsSetButtonImage
+    {
+        if (!($this->value instanceof ChangeItemFormsSetButtonImage && $this->type === 'forms.setButtonImage')) {
+            throw new Exception(
+                "Expected forms.setButtonImage; got " . $this->type . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -1706,6 +1782,10 @@ class ChangeItem extends JsonSerializableType
                 $value = $this->asFormsCopy()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'forms.repeat':
+                $value = $this->asFormsRepeat()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'forms.update':
                 $value = $this->asFormsUpdate()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -1720,6 +1800,10 @@ class ChangeItem extends JsonSerializableType
                 break;
             case 'forms.setSignatureAppearance':
                 $value = $this->asFormsSetSignatureAppearance()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'forms.setButtonImage':
+                $value = $this->asFormsSetButtonImage()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'forms.addWidget':
@@ -1897,6 +1981,9 @@ class ChangeItem extends JsonSerializableType
             case 'forms.copy':
                 $args['value'] = ChangeItemFormsCopy::jsonDeserialize($data);
                 break;
+            case 'forms.repeat':
+                $args['value'] = ChangeItemFormsRepeat::jsonDeserialize($data);
+                break;
             case 'forms.update':
                 $args['value'] = ChangeItemFormsUpdate::jsonDeserialize($data);
                 break;
@@ -1908,6 +1995,9 @@ class ChangeItem extends JsonSerializableType
                 break;
             case 'forms.setSignatureAppearance':
                 $args['value'] = ChangeItemFormsSetSignatureAppearance::jsonDeserialize($data);
+                break;
+            case 'forms.setButtonImage':
+                $args['value'] = ChangeItemFormsSetButtonImage::jsonDeserialize($data);
                 break;
             case 'forms.addWidget':
                 $args['value'] = ChangeItemFormsAddWidget::jsonDeserialize($data);

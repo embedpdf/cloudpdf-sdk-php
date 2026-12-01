@@ -51,10 +51,22 @@ class FormFieldDraftText extends JsonSerializableType
     public ?string $groupId;
 
     /**
+     * @var ?FieldAssignment $assignment
+     */
+    #[JsonProperty('assignment')]
+    public ?FieldAssignment $assignment;
+
+    /**
      * @var ?string $purpose
      */
     #[JsonProperty('purpose')]
     public ?string $purpose;
+
+    /**
+     * @var ?string $placeholder
+     */
+    #[JsonProperty('placeholder')]
+    public ?string $placeholder;
 
     /**
      * @var ?FieldActionsPatch $actions
@@ -113,7 +125,9 @@ class FormFieldDraftText extends JsonSerializableType
      *   alternateName?: ?string,
      *   mappingName?: ?string,
      *   groupId?: ?string,
+     *   assignment?: ?FieldAssignment,
      *   purpose?: ?string,
+     *   placeholder?: ?string,
      *   actions?: ?FieldActionsPatch,
      *   widgets?: ?array<WidgetPlacement>,
      *   defaultValue?: ?string,
@@ -134,7 +148,9 @@ class FormFieldDraftText extends JsonSerializableType
         $this->alternateName = $values['alternateName'] ?? null;
         $this->mappingName = $values['mappingName'] ?? null;
         $this->groupId = $values['groupId'] ?? null;
+        $this->assignment = $values['assignment'] ?? null;
         $this->purpose = $values['purpose'] ?? null;
+        $this->placeholder = $values['placeholder'] ?? null;
         $this->actions = $values['actions'] ?? null;
         $this->widgets = $values['widgets'] ?? null;
         $this->defaultValue = $values['defaultValue'] ?? null;

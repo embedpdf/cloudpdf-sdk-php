@@ -51,10 +51,22 @@ class FormFieldDraftCheckbox extends JsonSerializableType
     public ?string $groupId;
 
     /**
+     * @var ?FieldAssignment $assignment
+     */
+    #[JsonProperty('assignment')]
+    public ?FieldAssignment $assignment;
+
+    /**
      * @var ?string $purpose
      */
     #[JsonProperty('purpose')]
     public ?string $purpose;
+
+    /**
+     * @var ?string $placeholder
+     */
+    #[JsonProperty('placeholder')]
+    public ?string $placeholder;
 
     /**
      * @var ?FieldActionsPatch $actions
@@ -77,7 +89,9 @@ class FormFieldDraftCheckbox extends JsonSerializableType
      *   alternateName?: ?string,
      *   mappingName?: ?string,
      *   groupId?: ?string,
+     *   assignment?: ?FieldAssignment,
      *   purpose?: ?string,
+     *   placeholder?: ?string,
      *   actions?: ?FieldActionsPatch,
      *   widgets?: ?array<WidgetPlacement>,
      * } $values
@@ -92,7 +106,9 @@ class FormFieldDraftCheckbox extends JsonSerializableType
         $this->alternateName = $values['alternateName'] ?? null;
         $this->mappingName = $values['mappingName'] ?? null;
         $this->groupId = $values['groupId'] ?? null;
+        $this->assignment = $values['assignment'] ?? null;
         $this->purpose = $values['purpose'] ?? null;
+        $this->placeholder = $values['placeholder'] ?? null;
         $this->actions = $values['actions'] ?? null;
         $this->widgets = $values['widgets'] ?? null;
     }

@@ -20,6 +20,7 @@ class ChangeOp extends JsonSerializableType
      *   |'forms.reset'
      *   |'forms.create'
      *   |'forms.copy'
+     *   |'forms.repeat'
      *   |'forms.update'
      *   |'forms.delete'
      *   |'forms.addWidget'
@@ -29,6 +30,7 @@ class ChangeOp extends JsonSerializableType
      *   |'forms.reorderWidgets'
      *   |'forms.updateWidget'
      *   |'forms.setSignatureAppearance'
+     *   |'forms.setButtonImage'
      *   |'metadata.update'
      *   |'metadata.updateCustom'
      *   |'outline.create'
@@ -62,6 +64,7 @@ class ChangeOp extends JsonSerializableType
      *   |ChangeOpFormsReset
      *   |ChangeOpFormsCreate
      *   |ChangeOpFormsCopy
+     *   |ChangeOpFormsRepeat
      *   |ChangeOpFormsUpdate
      *   |ChangeOpFormsDelete
      *   |ChangeOpFormsAddWidget
@@ -71,6 +74,7 @@ class ChangeOp extends JsonSerializableType
      *   |ChangeOpFormsReorderWidgets
      *   |ChangeOpFormsUpdateWidget
      *   |ChangeOpFormsSetSignatureAppearance
+     *   |ChangeOpFormsSetButtonImage
      *   |ChangeOpMetadataUpdate
      *   |ChangeOpMetadataUpdateCustom
      *   |ChangeOpOutlineCreate
@@ -105,6 +109,7 @@ class ChangeOp extends JsonSerializableType
      *   |'forms.reset'
      *   |'forms.create'
      *   |'forms.copy'
+     *   |'forms.repeat'
      *   |'forms.update'
      *   |'forms.delete'
      *   |'forms.addWidget'
@@ -114,6 +119,7 @@ class ChangeOp extends JsonSerializableType
      *   |'forms.reorderWidgets'
      *   |'forms.updateWidget'
      *   |'forms.setSignatureAppearance'
+     *   |'forms.setButtonImage'
      *   |'metadata.update'
      *   |'metadata.updateCustom'
      *   |'outline.create'
@@ -143,6 +149,7 @@ class ChangeOp extends JsonSerializableType
      *   |ChangeOpFormsReset
      *   |ChangeOpFormsCreate
      *   |ChangeOpFormsCopy
+     *   |ChangeOpFormsRepeat
      *   |ChangeOpFormsUpdate
      *   |ChangeOpFormsDelete
      *   |ChangeOpFormsAddWidget
@@ -152,6 +159,7 @@ class ChangeOp extends JsonSerializableType
      *   |ChangeOpFormsReorderWidgets
      *   |ChangeOpFormsUpdateWidget
      *   |ChangeOpFormsSetSignatureAppearance
+     *   |ChangeOpFormsSetButtonImage
      *   |ChangeOpMetadataUpdate
      *   |ChangeOpMetadataUpdateCustom
      *   |ChangeOpOutlineCreate
@@ -311,6 +319,18 @@ class ChangeOp extends JsonSerializableType
     }
 
     /**
+     * @param ChangeOpFormsRepeat $formsRepeat
+     * @return ChangeOp
+     */
+    public static function formsRepeat(ChangeOpFormsRepeat $formsRepeat): ChangeOp
+    {
+        return new ChangeOp([
+            'type' => 'forms.repeat',
+            'value' => $formsRepeat,
+        ]);
+    }
+
+    /**
      * @param ChangeOpFormsUpdate $formsUpdate
      * @return ChangeOp
      */
@@ -415,6 +435,18 @@ class ChangeOp extends JsonSerializableType
         return new ChangeOp([
             'type' => 'forms.setSignatureAppearance',
             'value' => $formsSetSignatureAppearance,
+        ]);
+    }
+
+    /**
+     * @param ChangeOpFormsSetButtonImage $formsSetButtonImage
+     * @return ChangeOp
+     */
+    public static function formsSetButtonImage(ChangeOpFormsSetButtonImage $formsSetButtonImage): ChangeOp
+    {
+        return new ChangeOp([
+            'type' => 'forms.setButtonImage',
+            'value' => $formsSetButtonImage,
         ]);
     }
 
@@ -843,6 +875,28 @@ class ChangeOp extends JsonSerializableType
     /**
      * @return bool
      */
+    public function isFormsRepeat(): bool
+    {
+        return $this->value instanceof ChangeOpFormsRepeat && $this->type === 'forms.repeat';
+    }
+
+    /**
+     * @return ChangeOpFormsRepeat
+     */
+    public function asFormsRepeat(): ChangeOpFormsRepeat
+    {
+        if (!($this->value instanceof ChangeOpFormsRepeat && $this->type === 'forms.repeat')) {
+            throw new Exception(
+                "Expected forms.repeat; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
     public function isFormsUpdate(): bool
     {
         return $this->value instanceof ChangeOpFormsUpdate && $this->type === 'forms.update';
@@ -1032,6 +1086,28 @@ class ChangeOp extends JsonSerializableType
         if (!($this->value instanceof ChangeOpFormsSetSignatureAppearance && $this->type === 'forms.setSignatureAppearance')) {
             throw new Exception(
                 "Expected forms.setSignatureAppearance; got " . $this->type . " with value of type " . get_debug_type($this->value),
+            );
+        }
+
+        return $this->value;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isFormsSetButtonImage(): bool
+    {
+        return $this->value instanceof ChangeOpFormsSetButtonImage && $this->type === 'forms.setButtonImage';
+    }
+
+    /**
+     * @return ChangeOpFormsSetButtonImage
+     */
+    public function asFormsSetButtonImage(): ChangeOpFormsSetButtonImage
+    {
+        if (!($this->value instanceof ChangeOpFormsSetButtonImage && $this->type === 'forms.setButtonImage')) {
+            throw new Exception(
+                "Expected forms.setButtonImage; got " . $this->type . " with value of type " . get_debug_type($this->value),
             );
         }
 
@@ -1432,6 +1508,10 @@ class ChangeOp extends JsonSerializableType
                 $value = $this->asFormsCopy()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
+            case 'forms.repeat':
+                $value = $this->asFormsRepeat()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
             case 'forms.update':
                 $value = $this->asFormsUpdate()->jsonSerialize();
                 $result = array_merge($value, $result);
@@ -1466,6 +1546,10 @@ class ChangeOp extends JsonSerializableType
                 break;
             case 'forms.setSignatureAppearance':
                 $value = $this->asFormsSetSignatureAppearance()->jsonSerialize();
+                $result = array_merge($value, $result);
+                break;
+            case 'forms.setButtonImage':
+                $value = $this->asFormsSetButtonImage()->jsonSerialize();
                 $result = array_merge($value, $result);
                 break;
             case 'metadata.update':
@@ -1597,6 +1681,9 @@ class ChangeOp extends JsonSerializableType
             case 'forms.copy':
                 $args['value'] = ChangeOpFormsCopy::jsonDeserialize($data);
                 break;
+            case 'forms.repeat':
+                $args['value'] = ChangeOpFormsRepeat::jsonDeserialize($data);
+                break;
             case 'forms.update':
                 $args['value'] = ChangeOpFormsUpdate::jsonDeserialize($data);
                 break;
@@ -1623,6 +1710,9 @@ class ChangeOp extends JsonSerializableType
                 break;
             case 'forms.setSignatureAppearance':
                 $args['value'] = ChangeOpFormsSetSignatureAppearance::jsonDeserialize($data);
+                break;
+            case 'forms.setButtonImage':
+                $args['value'] = ChangeOpFormsSetButtonImage::jsonDeserialize($data);
                 break;
             case 'metadata.update':
                 $args['value'] = ChangeOpMetadataUpdate::jsonDeserialize($data);
