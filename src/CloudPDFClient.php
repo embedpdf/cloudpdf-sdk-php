@@ -82,11 +82,11 @@ class CloudPDFClient
         ?array $options = null,
     ) {
         $defaultHeaders = [
-            'EmbedPDF-Version' => '3.8',
+            'EmbedPDF-Version' => '3.9',
             'X-Fern-Language' => 'PHP',
             'X-Fern-SDK-Name' => 'CloudPDF',
-            'X-Fern-SDK-Version' => '3.8.0',
-            'User-Agent' => 'cloudpdf/sdk/3.8.0',
+            'X-Fern-SDK-Version' => '3.9.0',
+            'User-Agent' => 'cloudpdf/sdk/3.9.0',
         ];
         if ($token != null) {
             $defaultHeaders['Authorization'] = "Bearer $token";
