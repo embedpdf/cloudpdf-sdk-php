@@ -42,7 +42,7 @@ use CloudPDF\Doc\Requests\DocChangesRequest;
 use CloudPDF\Doc\Types\DocChangesRequestChangesItem;
 
 $client = new CloudPDFClient(
-    embedPdfVersion: '3.10',
+    embedPdfVersion: '3.11',
     token: '<token>',
 );
 $client->doc->changes(
